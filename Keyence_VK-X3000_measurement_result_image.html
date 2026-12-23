@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyence VK-X3000 measurement result image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--ink:#111827;--muted:#667085;--line:#e5e7eb;--green:#1f8a57;--green-soft:#eaf8f0;--danger:#b42318;--amber:#b54708;--amber-soft:#fff7e8;--shadow:0 12px 38px rgba(17,24,39,.08)}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;position:relative}
+
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.60),rgba(255,255,255,.60)),url("./Keyence%20VK-X3000%20measurement%20result%20image.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.20;filter:saturate(.72) brightness(1.08) contrast(.92);z-index:-2}
+
+body::after{content:"";position:fixed;inset:0;background:rgba(255,255,255,.24);z-index:-1}
+
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+
+.topbar{position:sticky;top:0;z-index:30;height:82px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 330px;gap:14px}
+
+.title-wrap h1{font-size:24px;margin:0;font-weight:800;letter-spacing:-.03em}.topbar-actions{display:flex;gap:10px;flex-shrink:0}
+
+.lang-btn,.global-reset-btn{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(17,24,39,.06);display:inline-flex;align-items:center;justify-content:center}.lang-btn{font-size:21px}.global-reset-btn{font-size:25px;font-weight:700;transition:.18s ease}
+
+.global-reset-btn:hover,.tab-reset-btn:hover{background:#f8f9fb;transform:translateY(-1px);border-color:#bdc3cc}
+
+.dock{position:fixed;z-index:40;left:22px;bottom:22px;width:280px;max-height:calc(100vh - 44px);overflow:auto;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+
+.dock-head{padding:8px 8px 12px}.dock-head strong{display:block;font-size:15px}.dock-head span{display:block;font-size:12px;color:var(--muted);margin-top:4px}.nav-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dock hr{border:0;border-top:1px solid var(--line);margin:10px 0}.dock-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:800;padding:4px 8px}
+
+.nav-btn,.analysis-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;font-weight:800}.nav-btn{height:42px}.analysis-btn{width:100%;text-align:left;padding:13px 14px;margin-top:8px;line-height:1.35;font-size:13px;transition:.18s ease}.analysis-btn:hover{transform:translateY(-1px);border-color:#bdc3cc}.analysis-btn.active{background:#111827;color:#fff;border-color:#111827}
+
+.workspace{margin-left:316px;padding:30px 36px 80px;max-width:1800px}.setup-card,.analysis-card,.plot-card,.table-card{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.90);box-shadow:0 8px 28px rgba(17,24,39,.05);backdrop-filter:blur(8px)}.setup-card,.analysis-card{padding:24px;margin-bottom:22px}.section-title{font-size:18px;font-weight:800;margin:0 0 18px;letter-spacing:-.02em}.setup-grid,.control-grid{display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:14px;align-items:end}.field label{display:block;font-size:12px;font-weight:800;color:#344054;margin-bottom:7px}.field input[type=text],.field input[type=number],.field select{width:100%;height:46px;border:1px solid #d9dde4;border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#88909d;box-shadow:0 0 0 3px #f0f2f5}.file-line{display:flex;gap:8px;align-items:center}.file-line input[type=file]{display:none}
+
+.primary,.secondary,.save-btn{height:46px;border-radius:12px;padding:0 18px;font-size:14px;font-weight:800;border:1px solid var(--line);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}.primary,.save-btn{background:#111827;color:#fff;border-color:#111827}.secondary{background:#fff;color:#111827}.secondary:hover{background:#f8f9fb}.filename{flex:1;min-width:0;height:46px;display:flex;align-items:center;padding:0 12px;border:1px dashed #cfd4dc;border-radius:12px;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.read-row,.actions,.colors{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.read-row{margin-top:16px}.status{font-size:12px;font-weight:700;color:var(--muted)}.status.good{color:var(--green)}.status.bad{color:var(--danger)}.status.warn{color:var(--amber)}.hint{font-size:12px;color:var(--muted);font-weight:600;line-height:1.65;margin:12px 0 0}.colors{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.color-opt{font-size:11px;font-weight:800;color:#475467;display:inline-flex;align-items:center;gap:6px}.color-opt input{width:30px;height:30px;border:0;background:none;padding:0}
+
+.result-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:25px 0 15px}.result-header h2{margin:0;font-size:21px;font-weight:800}.sub{font-size:12px;color:var(--muted);font-weight:600;line-height:1.6;margin-top:5px}.tab-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.tab-reset-btn{width:38px;height:38px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:#111827;font-size:21px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(17,24,39,.05);transition:.18s ease}.tab-page[hidden]{display:none!important}
+
+
+@media(max-width:1200px){.setup-grid,.control-grid{grid-template-columns:repeat(2,minmax(170px,1fr))}.metrics{grid-template-columns:1fr 1fr}}
+
+@media(max-width:1050px){.dock{position:static;width:auto;max-height:none;margin:18px}.topbar{padding-left:24px}.workspace{margin-left:0;padding:12px 18px 60px}}
+
+@media(max-width:780px){.desc-plots{grid-template-columns:1fr}}
+
+@media(max-width:650px){.setup-grid,.control-grid,.metrics{grid-template-columns:1fr}.topbar{height:auto;min-height:82px;padding:16px 18px}.title-wrap h1{font-size:19px}.workspace{padding:10px 12px 50px}.plot{height:420px}.result-header{align-items:flex-start;flex-direction:column}}
+
+/* Analysis results: larger black text without changing input/navigation typography. */
+.tab-page .section-title{font-size:24px;color:#000}
+.tab-page .field label{font-size:16px;color:#000}
+.tab-page .field select,.tab-page .field input[type=number]{font-size:16px;height:48px;color:#000}
+.tab-page .sort-row .sub{font-size:16px;color:#000}
+.tab-page .sort-btn{font-size:16px;height:42px}
+.tab-page .read-row .primary,.tab-page .read-row .secondary{font-size:19px;height:52px}
+.tab-page .check{font-size:16px;color:#000}
+.tab-page .tab-reset-btn{width:44px;height:44px;font-size:27px}
+.tab-page .empty{font-size:16px;color:#000}
+.tab-page .table-wrap{max-height:580px}
+.tab-page .result-table th,.tab-page .result-table td{padding:14px 18px}
+.tab-page .result-table .notes-cell{line-height:1.55}
+.tab-page .plot-card{min-width:0}
+.tab-page .plot{min-width:0}
+@media(max-width:650px){.relationship-target-field{grid-column:span 1}}
+@media(max-width:1450px){.desc-plots{grid-template-columns:1fr}}
+@media(max-width:650px){.plot,.desc-plots .plot{height:620px}.metric .v{font-size:24px}}[hidden]{display:none!important}
+body::before{background-image:linear-gradient(#ffffff99,#ffffff99),var(--photo,url("./Keyence%20VK-X3000%20measurement%20result%20image.jpg"))}
+.filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+fieldset{min-width:0;margin:0;border:1px solid var(--line);border-radius:14px;padding:8px}
+legend{font-weight:800;font-size:13px;padding:0 5px}
+fieldset label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 5px;border-radius:8px;cursor:pointer}
+fieldset label:has(:checked){background:#eaf8f0;color:#126440}
+input[type=checkbox]{accent-color:#1f8a57;margin:0;width:15px;height:15px}
+#summary{font-size:14px;font-weight:700;line-height:1.8;overflow-wrap:anywhere}
+#rows{display:grid;gap:16px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}
+h3{font-size:15px;margin:0 0 12px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px}
+figure{margin:0;min-width:0}
+figcaption{font-size:13px;font-weight:800;border-left:4px solid var(--tone);padding-left:8px;margin-bottom:9px}
+.preview{width:100%;display:grid;place-items:center;aspect-ratio:4/3;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:zoom-in;font-size:13px;position:relative}
+.preview img{position:absolute;width:100%;height:100%;object-fit:contain}
+.preview:disabled{opacity:1}
+details{margin-top:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere;line-height:1.65}
+summary{cursor:pointer;font-weight:700}
+.bad{color:var(--danger)}
+dialog{width:96vw;max-width:96vw;border:0;border-radius:16px;padding:16px}
+dialog::backdrop{background:#111827cc}
+#zoom{overflow:auto;max-height:76vh;text-align:center;background:#f6f8fa}
+#zoom img{max-width:100%;max-height:75vh;vertical-align:middle}
+#zoom.full img{max-width:none;max-height:none}
+a.secondary{text-decoration:none}
+#caption{font-size:14px;overflow-wrap:anywhere}
+#report{max-height:60vh;overflow:auto;font-size:13px;line-height:2;overflow-wrap:anywhere}
+#report div{border-bottom:1px solid var(--line);padding:6px}
+@media(max-width:1380px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.setup-card,.analysis-card{padding:12px}.topbar{padding:10px;height:auto}.title-wrap h1{font-size:16px}.sheet{padding:10px}}
+</style></head>
+<body>
+<aside class="dock"><div class="dock-head"><strong>Keyence VK-X3000</strong><span>Measurement result image</span></div>
+<div class="nav-row"><button class="nav-btn" onclick="history.back()" data-ko="← 뒤로">← Back</button><button class="nav-btn" onclick="location.href='./index.html'" data-ko="🏠 홈">🏠 Home</button></div><hr>
+<div class="dock-label" data-ko="분석">Analysis</div>
+<button class="analysis-btn active" id="galleryBtn" data-ko="측정 이미지">Measurement images</button>
+<button class="analysis-btn" id="auditBtn" data-ko="파일 경로 확인">Check image paths</button></aside>
+<header class="topbar"><div class="title-wrap"><h1>Keyence VK-X3000 measurement result image</h1></div><div class="topbar-actions"><button class="global-reset-btn" id="reset" title="Reset all">↻</button><button class="lang-btn" id="lang" title="한국어 / English">🌐</button></div></header>
+<main class="workspace">
+<section class="setup-card">
+<div class="tab-top"><h2 class="section-title" style="margin:0" data-ko="이미지 선택">Image selection</h2><button class="secondary" id="save" data-ko="기본값 저장">Default</button></div>
+<div id="filters" class="filters"></div>
+<p class="hint" data-ko="복수 선택이 가능합니다. ALL은 해당 항목의 개별 선택을 해제합니다. 선택을 바꾸면 결과가 자동으로 갱신됩니다.">Choose one or more values. ALL replaces individual selections. Results update automatically.</p>
+<div class="colors" id="colors"><strong style="font-size:12px" data-ko="이미지 제목 색상">Label colors</strong></div>
+<div class="read-row"><button class="primary" id="show" data-ko="이미지 보기">View images</button><button class="secondary" id="local" data-ko="로컬 폴더 선택">Local folder</button><input type="file" id="folder" webkitdirectory multiple hidden><button id="remote" class="secondary">GitHub</button><span id="source" class="status"></span><span id="notice" role="status" class="status"></span></div>
+</section>
+<div class="result-header"><div><h2 id="count"></h2><div id="summary"></div></div></div>
+<section class="analysis-card tab-page" id="gallery">
+<div class="tab-top"><h2 class="section-title" style="margin:0" data-ko="측정 이미지">Measurement images</h2><button class="tab-reset-btn" id="clearGallery" title="Reset gallery">↻</button></div>
+<p class="hint" data-ko="이미지를 누르면 확대하거나 원본 크기로 확인할 수 있습니다.">Select an image to enlarge it or inspect it at original size.</p><br><div id="rows"></div></section>
+<section class="analysis-card tab-page" id="audit" hidden>
+<div class="tab-top"><h2 class="section-title" style="margin:0" data-ko="파일 경로 확인">Check image paths</h2><button class="tab-reset-btn" id="clearAudit" title="Reset check">↻</button></div>
+<p data-ko="선택한 모든 PNG의 로딩 여부와 크기를 확인합니다. 전체 검사 시 데이터 사용량이 많을 수 있습니다.">Check loading and pixel dimensions for every selected PNG. Checking all images may use substantial bandwidth.</p>
+<div class="actions"><button id="run" class="primary" data-ko="검사 시작">Start check</button><button id="stop" class="secondary" data-ko="중지">Stop</button><label class="check"><input type="checkbox" id="fails"><span data-ko="실패만">Failures only</span></label><span id="progress" class="status" role="status"></span></div><p id="scope" class="hint"></p><div id="report"></div></section>
+</main>
+<dialog id="light"><div class="tab-top"><strong id="caption"></strong><div class="actions"><button class="secondary" id="size">1:1</button><a id="original" class="secondary" target="_blank" rel="noopener" data-ko="원본">Original</a><button id="close" class="primary" data-ko="닫기">Close</button></div></div><div id="zoom"><img id="big" alt=""></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),root=document.title, key='innereye_vk3000_v1';
+const encode=p=>'./'+p.split('/').map(encodeURIComponent).join('/');
+const bg=new Image();
+bg.onload=()=>document.documentElement.style.setProperty('--photo','url("'+bg.src+'")');
+bg.src=encode('images/'+root+'.jpg');
+const labels=['SPL Order','Group','Sample','Point','Plane','Image'];
+const types=['Laser Image','3D Image','Profile Graph'];
+const groups={'1st SPL':{Low:['S1','S4'],Mid:['S2','S5'],High:['S3','S6']},'4th SPL':Object.fromEntries(['G1','G2','G3','G4'].map(g=>[g,['S8','S9','S10']]))};
+const initial=()=>[['1st SPL'],['Low'],['S1'],['P1'],[],[]];
+const palette=['#1f8a57','#2563eb','#d97706'];
+let sel=initial(),tones=palette.slice(),ko=false,files=null,urls=new Map(),items=[],tab='gallery',token=0;
+try{
+ ko=localStorage.getItem('innereye_lang')==='ko';
+ const d=JSON.parse(localStorage.getItem(key));
+ if(d?.sel?.length===6&&d.sel.every(Array.isArray)&&d.tones?.length===3&&d.tones.every(x=>/^#[a-f0-9]{6}$/i.test(x))){sel=d.sel;tones=d.tones}
+}catch{}
+const tr=(a,b)=>ko?b:a;
+const make=(tag,txt='',cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el};
+const chosen=(i,x)=>!sel[i].length||sel[i].includes(x);
+function choices(i){
+ const orders=Object.keys(groups).filter(x=>chosen(0,x));
+ return [Object.keys(groups),[...new Set(orders.flatMap(x=>Object.keys(groups[x])))],
+ [...new Set(orders.flatMap(x=>Object.entries(groups[x]).filter(([g])=>chosen(1,g)).flatMap(([,s])=>s)))].sort((a,b)=>+a.slice(1)-b.slice(1)),
+ ['P1','P3','P5'],['Front','Rear'],types][i];
+}
+function filters(){
+ $('filters').replaceChildren();
+ labels.forEach((title,i)=>{
+  const opts=choices(i),box=make('fieldset');
+  sel[i]=opts.filter(x=>sel[i].includes(x));
+  box.append(make('legend',title));
+  for(const x of ['ALL',...opts]){
+   const line=make('label'),c=make('input');c.type='checkbox';c.value=x;
+   c.checked=x==='ALL'?!sel[i].length:sel[i].includes(x);
+   c.onchange=()=>{
+    sel[i]=x==='ALL'?[]:c.checked?[...sel[i],x]:sel[i].filter(y=>y!==x);
+    update();$('filters').children[i].querySelector('input[value="'+x+'"]').focus({preventScroll:true});
+   };
+   line.append(c,x);box.append(line);
+  }
+  $('filters').append(box);
+ });
+}
+function paths(o,g,s,p,f,t){
+ const folder=o==='1st SPL'?s:g+' '+s;
+ const prefix=o==='1st SPL'?[s]:[g+' - '+s,folder];
+ return prefix.map(x=>[root,o,folder,[o,x,p,f,t].join(' - ')+'.png'].join('/'));
+}
+function collect(){
+ const list=[];
+ for(const [o,map] of Object.entries(groups))if(chosen(0,o))
+ for(const [g,samples] of Object.entries(map))if(chosen(1,g))
+ for(const s of samples)if(chosen(2,s))
+ for(const p of choices(3))if(chosen(3,p))
+ for(const f of choices(4))if(chosen(4,f))
+ for(const t of types)if(chosen(5,t))list.push({row:[o,g,s,p,f].join('  ·  '),t,paths:paths(o,g,s,p,f,t)});
+ return list;
+}
+function src(path){
+ if(!files)return encode(path);
+ if(!files.has(path))return '';
+ if(!urls.has(path))urls.set(path,URL.createObjectURL(files.get(path)));
+ return urls.get(path);
+}
+function load(item,img,done,valid){
+ let n=0;
+ function next(){
+  if(!valid())return;
+  const path=item.paths[n++];
+  if(!path){img.removeAttribute('src');done(null);return}
+  const u=src(path);if(!u)return next();
+  img.onload=()=>{if(valid())done(path)};
+  img.onerror=next;img.src=u;
+ }
+ next();
+}
+function draw(){
+ const rows=$('rows');rows.replaceChildren();
+ let last,grid;
+ for(const item of items){
+  if(last!==item.row){
+   last=item.row;const sheet=make('div','','sheet');grid=make('div','','grid');
+   grid.style.setProperty('--cols',types.filter(x=>chosen(5,x)).length);
+   sheet.append(make('h3',last),grid);rows.append(sheet);
+  }
+  const fig=make('figure'),cap=make('figcaption',item.t),btn=make('button','','preview'),img=new Image(),details=make('details'),info=make('div',item.paths.join(' | '));
+  cap.style.setProperty('--tone',tones[types.indexOf(item.t)]);
+  details.append(make('summary',tr('File path','파일 경로')),info);
+  btn.disabled=true;img.alt=item.row+' · '+item.t;img.loading='lazy';img.decoding='async';btn.append(img);
+  fig.append(cap,btn,details);grid.append(fig);
+  load(item,img,path=>{
+   if(!path){btn.textContent=tr('Unable to load · Check path','불러오기 실패 · 경로 확인');btn.classList.add('bad');return}
+   info.textContent=path;btn.disabled=false;
+   btn.onclick=()=>{
+    $('big').src=$('original').href=img.src;$('big').alt=img.alt;
+    $('caption').textContent=img.alt+' · '+img.naturalWidth+' × '+img.naturalHeight;
+    $('zoom').classList.remove('full');$('size').textContent='1:1';$('light').showModal();
+   };
+  },()=>fig.isConnected);
+ }
+}
+$('size').onclick=()=>{$('size').textContent=$('zoom').classList.toggle('full')?tr('Fit','맞춤'):'1:1'};
+$('close').onclick=()=>$('light').close();
+$('light').onclose=()=>$('big').removeAttribute('src');
+function clearAudit(){
+ token++;$('scope').textContent='';$('report').replaceChildren();$('progress').textContent='';$('run').disabled=false;$('stop').disabled=true;$('fails').checked=false;
+}
+$('clearAudit').onclick=clearAudit;
+$('stop').onclick=()=>{token++;$('stop').disabled=true;$('run').disabled=false;$('progress').textContent+=tr(' · Stopped',' · 중지됨')};
+$('fails').onchange=()=>{for(const r of $('report').children)r.hidden=$('fails').checked&&!r.classList.contains('bad')};
+$('run').onclick=()=>{
+ const only=$('fails').checked;clearAudit();$('fails').checked=only;
+ $('scope').textContent=$('summary').textContent;const id=token,batch=items.slice();let i=0,done=0,bad=0;
+ $('run').disabled=true;$('stop').disabled=false;
+ function progress(){$('progress').textContent=done+' / '+batch.length+' · '+tr('Failed ','실패 ')+bad}
+ function worker(){
+  if(id!==token||i>=batch.length)return;
+  const item=batch[i++],img=new Image();
+  load(item,img,path=>{
+   done++;if(!path)bad++;
+   const row=make('div',path?'✓ '+img.naturalWidth+' × '+img.naturalHeight+' · '+path:'✕ '+item.paths.join(' | '),path?'':'bad');
+   row.hidden=!!path&&$('fails').checked;$('report').append(row);progress();
+   if(done===batch.length){$('stop').disabled=true;$('run').disabled=false}else worker();
+  },()=>id===token);
+ }
+ progress();for(let j=0;j<4;j++)worker();
+};
+function switchTab(name){
+ tab=name;
+ for(const n of ['gallery','audit']){$(n).hidden=n!==tab;$(n+'Btn').classList.toggle('active',n===tab)}
+ if(tab==='gallery'&&!$('rows').children.length)draw();
+}
+for(const name of ['gallery','audit'])$(name+'Btn').onclick=()=>switchTab(name);
+$('show').onclick=()=>{switchTab('gallery');$('gallery').scrollIntoView({block:'start'})};
+$('gallery').style.scrollMarginTop='100px';
+function update(keepAudit=false){
+ $('notice').textContent='';filters();items=collect();if(!keepAudit)clearAudit();
+ $('count').textContent=tr('Selected images · ','선택 이미지 · ')+items.length;
+ $('summary').textContent=sel.map((a,i)=>labels[i]+'  '+(a.join(', ')||'ALL')).join('   /   ');
+ $('source').textContent=files?tr('Local PNGs · ','로컬 PNG · ')+files.size:'GitHub · ./'+root+'/';
+ $('rows').replaceChildren();if(tab==='gallery')draw();
+}
+function colors(){
+ $('colors').querySelectorAll('label').forEach(x=>x.remove());
+ types.forEach((t,i)=>{
+  const l=make('label',t,'color-opt'),c=make('input');c.type='color';c.value=tones[i];
+  c.oninput=()=>{tones[i]=c.value;document.querySelectorAll('figcaption').forEach(el=>{if(el.textContent===t)el.style.setProperty('--tone',c.value)})};
+  l.append(c);$('colors').append(l);
+ });
+}
+function translate(){
+ document.documentElement.lang=ko?'ko':'en';
+ document.querySelectorAll('[data-ko]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=tr(el.dataset.en,el.dataset.ko)});
+ $('reset').title=tr('Reset all','전체 초기화');$('clearGallery').title=tr('Reset image selection','이미지 선택 초기화');$('clearAudit').title=tr('Reset check','검사 초기화');
+}
+$('lang').onclick=()=>{ko=!ko;try{localStorage.setItem('innereye_lang',ko?'ko':'en')}catch{}translate();update(true)};
+$('save').onclick=()=>{
+ try{localStorage.setItem(key,JSON.stringify({sel,tones}));$('notice').textContent=tr('Defaults saved','기본값 저장 완료')}
+ catch{$('notice').textContent=tr('Storage unavailable','저장소 사용 불가')}
+};
+function source(map){
+ for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();files=map;$('folder').value='';update();
+}
+$('local').onclick=()=>$('folder').click();
+$('folder').onchange=e=>{
+ const map=new Map();
+ for(const f of e.target.files){
+  const parts=f.webkitRelativePath.split('/'),i=parts.findIndex(x=>Object.hasOwn(groups,x));
+  if(i>=0&&parts.length-i===3&&f.name.endsWith('.png'))map.set(root+'/'+parts.slice(i).join('/'),f);
+ }
+ if(map.size)source(map);else{$('folder').value='';$('notice').textContent=tr('Select the measurement folder','측정 이미지 상위 폴더를 선택하세요')}
+};
+$('remote').onclick=()=>source(null);
+$('clearGallery').onclick=()=>{sel=initial();update(true)};
+$('reset').onclick=()=>{
+ sel=initial();tones=palette.slice();colors();try{localStorage.removeItem(key)}catch{}
+ source(null);switchTab('gallery');window.scrollTo(0,0);
+};
+translate();colors();update();
+</script></body></html>
