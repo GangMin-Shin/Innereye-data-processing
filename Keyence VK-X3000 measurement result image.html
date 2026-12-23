@@ -76,27 +76,26 @@ input[type=checkbox]{accent-color:#1f8a57;margin:0;width:15px;height:15px}
 #summary{font-size:14px;font-weight:700;line-height:1.8;overflow-wrap:anywhere}
 #rows{display:grid;gap:16px}
 .sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}
-h3{font-size:15px;margin:0 0 12px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px}
-figure{margin:0;min-width:0}
-figcaption{font-size:13px;font-weight:800;border-left:4px solid var(--tone);padding-left:8px;margin-bottom:9px}
-.preview{width:100%;display:grid;place-items:center;aspect-ratio:4/3;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:zoom-in;font-size:13px;position:relative}
-.preview img{position:absolute;width:100%;height:100%;object-fit:contain}
+h3{font-size:22px;font-weight:800;margin:0 0 14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px;justify-content:center}
+figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
+figcaption{font-size:18px;font-weight:800;border-left:4px solid var(--tone);padding-left:9px;margin-bottom:10px}
+.preview{width:100%;display:grid;place-items:center;aspect-ratio:4/3;max-height:76vh;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:zoom-in;font-size:13px;position:relative}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:scale-down;object-position:center;image-rendering:auto}
 .preview:disabled{opacity:1}
-details{margin-top:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere;line-height:1.65}
-summary{cursor:pointer;font-weight:700}
 .bad{color:var(--danger)}
-dialog{width:96vw;max-width:96vw;border:0;border-radius:16px;padding:16px}
+dialog{width:96vw;max-width:96vw;max-height:96dvh;border:0;border-radius:16px;padding:16px}
 dialog::backdrop{background:#111827cc}
-#zoom{overflow:auto;max-height:76vh;text-align:center;background:#f6f8fa}
-#zoom img{max-width:100%;max-height:75vh;vertical-align:middle}
-#zoom.full img{max-width:none;max-height:none}
-a.secondary{text-decoration:none}
+#zoom{overflow:hidden;height:calc(94vh - 106px);height:calc(94dvh - 106px);position:relative;background:#f6f8fa;touch-action:none;cursor:grab;user-select:none;overscroll-behavior:contain}
+#zoom:active{cursor:grabbing}
+#big{position:absolute;left:0;top:0;max-width:none;max-height:none;pointer-events:none;image-rendering:auto}
+#percent{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+#light .actions{flex-shrink:0}
 #caption{font-size:14px;overflow-wrap:anywhere}
 #report{max-height:60vh;overflow:auto;font-size:13px;line-height:2;overflow-wrap:anywhere}
 #report div{border-bottom:1px solid var(--line);padding:6px}
 @media(max-width:1380px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.setup-card,.analysis-card{padding:12px}.topbar{padding:10px;height:auto}.title-wrap h1{font-size:16px}.sheet{padding:10px}}
+@media(max-width:720px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:8px}h3{font-size:20px}figcaption{font-size:16px}.grid[data-count="3"]{grid-template-columns:1fr}#light .tab-top{flex-wrap:wrap}.setup-card,.analysis-card{padding:12px}.topbar{padding:10px;height:auto}.title-wrap h1{font-size:16px}.sheet{padding:10px}}
 </style></head>
 <body>
 <aside class="dock"><div class="dock-head"><strong>Keyence VK-X3000</strong><span>Measurement result image</span></div>
@@ -109,20 +108,20 @@ a.secondary{text-decoration:none}
 <section class="setup-card">
 <div class="tab-top"><h2 class="section-title" style="margin:0" data-ko="이미지 선택">Image selection</h2><button class="secondary" id="save" data-ko="기본값 저장">Default</button></div>
 <div id="filters" class="filters"></div>
-<p class="hint" data-ko="복수 선택이 가능합니다. ALL은 해당 항목의 개별 선택을 해제합니다. 선택을 바꾸면 결과가 자동으로 갱신됩니다.">Choose one or more values. ALL replaces individual selections. Results update automatically.</p>
 <div class="colors" id="colors"><strong style="font-size:12px" data-ko="이미지 제목 색상">Label colors</strong></div>
-<div class="read-row"><button class="primary" id="show" data-ko="이미지 보기">View images</button><button class="secondary" id="local" data-ko="로컬 폴더 선택">Local folder</button><input type="file" id="folder" webkitdirectory multiple hidden><button id="remote" class="secondary">GitHub</button><span id="source" class="status"></span><span id="notice" role="status" class="status"></span></div>
+<div class="read-row"><button class="primary" id="show" data-ko="이미지 보기">View images</button><span id="notice" role="status" class="status"></span></div>
 </section>
 <div class="result-header"><div><h2 id="count"></h2><div id="summary"></div></div></div>
 <section class="analysis-card tab-page" id="gallery">
-<div class="tab-top"><h2 class="section-title" style="margin:0" data-ko="측정 이미지">Measurement images</h2><button class="tab-reset-btn" id="clearGallery" title="Reset gallery">↻</button></div>
-<p class="hint" data-ko="이미지를 누르면 확대하거나 원본 크기로 확인할 수 있습니다.">Select an image to enlarge it or inspect it at original size.</p><br><div id="rows"></div></section>
+<div class="tab-top"><h2 class="section-title" style="margin:0" data-ko="측정 이미지">Measurement images</h2></div>
+<div id="rows"></div></section>
 <section class="analysis-card tab-page" id="audit" hidden>
-<div class="tab-top"><h2 class="section-title" style="margin:0" data-ko="파일 경로 확인">Check image paths</h2><button class="tab-reset-btn" id="clearAudit" title="Reset check">↻</button></div>
-<p data-ko="선택한 모든 PNG의 로딩 여부와 크기를 확인합니다. 전체 검사 시 데이터 사용량이 많을 수 있습니다.">Check loading and pixel dimensions for every selected PNG. Checking all images may use substantial bandwidth.</p>
+<div class="tab-top"><h2 class="section-title" style="margin:0" data-ko="파일 경로 확인">Check image paths</h2></div>
 <div class="actions"><button id="run" class="primary" data-ko="검사 시작">Start check</button><button id="stop" class="secondary" data-ko="중지">Stop</button><label class="check"><input type="checkbox" id="fails"><span data-ko="실패만">Failures only</span></label><span id="progress" class="status" role="status"></span></div><p id="scope" class="hint"></p><div id="report"></div></section>
 </main>
-<dialog id="light"><div class="tab-top"><strong id="caption"></strong><div class="actions"><button class="secondary" id="size">1:1</button><a id="original" class="secondary" target="_blank" rel="noopener" data-ko="원본">Original</a><button id="close" class="primary" data-ko="닫기">Close</button></div></div><div id="zoom"><img id="big" alt=""></div></dialog>
+<dialog id="light" aria-labelledby="caption">
+<div class="tab-top"><strong id="caption"></strong><div class="actions"><output id="percent">100%</output><button id="close" class="primary" data-ko="닫기">Close</button></div></div>
+<div id="zoom"><img id="big" draggable="false" alt=""></div></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),root=document.title, key='innereye_vk3000_v1';
@@ -135,11 +134,11 @@ const types=['Laser Image','3D Image','Profile Graph'];
 const groups={'1st SPL':{Low:['S1','S4'],Mid:['S2','S5'],High:['S3','S6']},'4th SPL':Object.fromEntries(['G1','G2','G3','G4'].map(g=>[g,['S8','S9','S10']]))};
 const initial=()=>[['1st SPL'],['Low'],['S1'],['P1'],[],[]];
 const palette=['#1f8a57','#2563eb','#d97706'];
-let sel=initial(),tones=palette.slice(),ko=false,files=null,urls=new Map(),items=[],tab='gallery',token=0;
+let sel=initial(),tones=palette.slice(),ko=false,items=[],tab='gallery',token=0;
 try{
  ko=localStorage.getItem('innereye_lang')==='ko';
  const d=JSON.parse(localStorage.getItem(key));
- if(d?.sel?.length===6&&d.sel.every(Array.isArray)&&d.tones?.length===3&&d.tones.every(x=>/^#[a-f0-9]{6}$/i.test(x))){sel=d.sel;tones=d.tones}
+ if(d?.sel?.length===6&&d.sel.every(Array.isArray)&&d.tones?.length===3&&d.tones.every(x=>typeof x==='string'&&/^#[a-f0-9]{6}$/i.test(x))){sel=d.sel;tones=d.tones}
 }catch{}
 const tr=(a,b)=>ko?b:a;
 const make=(tag,txt='',cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el};
@@ -183,19 +182,13 @@ function collect(){
  for(const t of types)if(chosen(5,t))list.push({row:[o,g,s,p,f].join('  ·  '),t,paths:paths(o,g,s,p,f,t)});
  return list;
 }
-function src(path){
- if(!files)return encode(path);
- if(!files.has(path))return '';
- if(!urls.has(path))urls.set(path,URL.createObjectURL(files.get(path)));
- return urls.get(path);
-}
 function load(item,img,done,valid){
  let n=0;
  function next(){
   if(!valid())return;
   const path=item.paths[n++];
   if(!path){img.removeAttribute('src');done(null);return}
-  const u=src(path);if(!u)return next();
+  const u=encode(path);
   img.onload=()=>{if(valid())done(path)};
   img.onerror=next;img.src=u;
  }
@@ -207,32 +200,64 @@ function draw(){
  for(const item of items){
   if(last!==item.row){
    last=item.row;const sheet=make('div','','sheet');grid=make('div','','grid');
-   grid.style.setProperty('--cols',types.filter(x=>chosen(5,x)).length);
+   grid.dataset.count=String(types.filter(x=>chosen(5,x)).length);grid.style.setProperty('--cols',grid.dataset.count);
    sheet.append(make('h3',last),grid);rows.append(sheet);
   }
-  const fig=make('figure'),cap=make('figcaption',item.t),btn=make('button','','preview'),img=new Image(),details=make('details'),info=make('div',item.paths.join(' | '));
+  const fig=make('figure'),cap=make('figcaption',item.t),btn=make('button','','preview'),img=new Image();
   cap.style.setProperty('--tone',tones[types.indexOf(item.t)]);
-  details.append(make('summary',tr('File path','파일 경로')),info);
   btn.disabled=true;img.alt=item.row+' · '+item.t;img.loading='lazy';img.decoding='async';btn.append(img);
-  fig.append(cap,btn,details);grid.append(fig);
+  fig.append(cap,btn);grid.append(fig);
   load(item,img,path=>{
    if(!path){btn.textContent=tr('Unable to load · Check path','불러오기 실패 · 경로 확인');btn.classList.add('bad');return}
-   info.textContent=path;btn.disabled=false;
-   btn.onclick=()=>{
-    $('big').src=$('original').href=img.src;$('big').alt=img.alt;
-    $('caption').textContent=img.alt+' · '+img.naturalWidth+' × '+img.naturalHeight;
-    $('zoom').classList.remove('full');$('size').textContent='1:1';$('light').showModal();
-   };
+   btn.disabled=false;
+   btn.onclick=()=>openImage(img);
   },()=>fig.isConnected);
  }
 }
-$('size').onclick=()=>{$('size').textContent=$('zoom').classList.toggle('full')?tr('Fit','맞춤'):'1:1'};
-$('close').onclick=()=>$('light').close();
-$('light').onclose=()=>$('big').removeAttribute('src');
+const view=$('zoom'),big=$('big'),light=$('light');
+let w=0,h=0,scale=1,x=0,y=0,drag=null;
+function limit(pos,length,available){
+ return length<=available?Math.round((available-length)/2):Math.max(available-length,Math.min(0,pos));
+}
+function paint(){
+ const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
+ x=limit(x,width,view.clientWidth);y=limit(y,height,view.clientHeight);
+ Object.assign(big.style,{width:width+'px',height:height+'px',left:Math.round(x)+'px',top:Math.round(y)+'px'});
+ $('percent').textContent=Number((scale*100).toFixed(1))+'%';
+}
+function openImage(img){
+ w=img.naturalWidth;h=img.naturalHeight;scale=1;drag=null;
+ big.alt=img.alt;big.src=img.currentSrc||img.src;
+ $('caption').textContent=img.alt+' · '+w+' × '+h+' px';
+ $('percent').textContent='100%';light.showModal();
+ x=(view.clientWidth-w)/2;y=(view.clientHeight-h)/2;paint();
+}
+view.addEventListener('wheel',e=>{
+ e.preventDefault();
+ const rect=view.getBoundingClientRect(),px=e.clientX-rect.left,py=e.clientY-rect.top;
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?view.clientHeight:1);
+ const min=Math.min(.05,view.clientWidth/w,view.clientHeight/h);
+ const next=Math.min(16,Math.max(min,scale*Math.exp(-Math.max(-240,Math.min(240,delta))*.0016)));
+ x=px-(px-x)*next/scale;y=py-(py-y)*next/scale;
+ scale=next;paint();
+},{passive:false});
+view.onpointerdown=e=>{
+ if(e.button!==0||drag)return;
+ view.setPointerCapture(e.pointerId);drag={id:e.pointerId,dx:e.clientX-x,dy:e.clientY-y};
+};
+view.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return;
+ x=e.clientX-drag.dx;y=e.clientY-drag.dy;paint();
+};
+view.onlostpointercapture=view.onpointercancel=view.onpointerup=()=>{drag=null};
+view.ondblclick=()=>{scale=1;x=(view.clientWidth-w)/2;y=(view.clientHeight-h)/2;paint()};
+window.addEventListener('resize',()=>{if(light.open)paint()});
+$('close').onclick=()=>light.close();
+light.onclose=()=>{drag=null;big.removeAttribute('src')};
 function clearAudit(){
  token++;$('scope').textContent='';$('report').replaceChildren();$('progress').textContent='';$('run').disabled=false;$('stop').disabled=true;$('fails').checked=false;
 }
-$('clearAudit').onclick=clearAudit;
+
 $('stop').onclick=()=>{token++;$('stop').disabled=true;$('run').disabled=false;$('progress').textContent+=tr(' · Stopped',' · 중지됨')};
 $('fails').onchange=()=>{for(const r of $('report').children)r.hidden=$('fails').checked&&!r.classList.contains('bad')};
 $('run').onclick=()=>{
@@ -264,7 +289,6 @@ function update(keepAudit=false){
  $('notice').textContent='';filters();items=collect();if(!keepAudit)clearAudit();
  $('count').textContent=tr('Selected images · ','선택 이미지 · ')+items.length;
  $('summary').textContent=sel.map((a,i)=>labels[i]+'  '+(a.join(', ')||'ALL')).join('   /   ');
- $('source').textContent=files?tr('Local PNGs · ','로컬 PNG · ')+files.size:'GitHub · ./'+root+'/';
  $('rows').replaceChildren();if(tab==='gallery')draw();
 }
 function colors(){
@@ -278,30 +302,16 @@ function colors(){
 function translate(){
  document.documentElement.lang=ko?'ko':'en';
  document.querySelectorAll('[data-ko]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=tr(el.dataset.en,el.dataset.ko)});
- $('reset').title=tr('Reset all','전체 초기화');$('clearGallery').title=tr('Reset image selection','이미지 선택 초기화');$('clearAudit').title=tr('Reset check','검사 초기화');
+ $('reset').title=tr('Reset all','전체 초기화');
 }
 $('lang').onclick=()=>{ko=!ko;try{localStorage.setItem('innereye_lang',ko?'ko':'en')}catch{}translate();update(true)};
 $('save').onclick=()=>{
- try{localStorage.setItem(key,JSON.stringify({sel,tones}));$('notice').textContent=tr('Defaults saved','기본값 저장 완료')}
+ try{localStorage.setItem(key,JSON.stringify({sel:sel.map(values=>values.slice()),tones:tones.slice()}));$('notice').textContent=tr('Selection and label colors saved','선택 조건과 라벨 색상을 저장했습니다')}
  catch{$('notice').textContent=tr('Storage unavailable','저장소 사용 불가')}
 };
-function source(map){
- for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();files=map;$('folder').value='';update();
-}
-$('local').onclick=()=>$('folder').click();
-$('folder').onchange=e=>{
- const map=new Map();
- for(const f of e.target.files){
-  const parts=f.webkitRelativePath.split('/'),i=parts.findIndex(x=>Object.hasOwn(groups,x));
-  if(i>=0&&parts.length-i===3&&f.name.endsWith('.png'))map.set(root+'/'+parts.slice(i).join('/'),f);
- }
- if(map.size)source(map);else{$('folder').value='';$('notice').textContent=tr('Select the measurement folder','측정 이미지 상위 폴더를 선택하세요')}
-};
-$('remote').onclick=()=>source(null);
-$('clearGallery').onclick=()=>{sel=initial();update(true)};
 $('reset').onclick=()=>{
  sel=initial();tones=palette.slice();colors();try{localStorage.removeItem(key)}catch{}
- source(null);switchTab('gallery');window.scrollTo(0,0);
+ update();switchTab('gallery');window.scrollTo(0,0);
 };
 translate();colors();update();
 </script></body></html>
